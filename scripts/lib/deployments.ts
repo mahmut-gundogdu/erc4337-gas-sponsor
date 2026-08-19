@@ -9,6 +9,8 @@ export interface DeploymentRecord {
   testToken: string;
   /** Opsiyonel: eski (factory'siz) deployment kayıtlarında bulunmaz. */
   accountFactory?: string;
+  /** Factory'nin constructor'ında yarattığı mantık kontratı — doğrulanan kaynak budur. */
+  accountImplementation?: string;
   simpleAccountA: string;
   paymaster: string;
   accountOwnerA: string;

@@ -1,34 +1,48 @@
-™
-# ERC-4337 Gas Sponsorship (Meta Transaction) Project Demo - Deploy & Run
-Sponsor Wallet address 0xf8a94019ec3Ba797F896750fb19F09E3350f72C0 - 0.5 ETH
+# Sepolia deploy — hızlı komut listesi
 
-## Step 1 
-```
-npm run preflight
-```
-## Step 2 Deloy
+Ayrıntılı açıklamalar ve adres/kanıt tabloları için [README.md](README.md).
+Bu dosya yalnızca sırayı hatırlatan bir kopya kâğıdıdır.
 
-```
-npm run deploy:sepolia
+Ön koşul: `.env` içinde `SEPOLIA_RPC_URL`, `DEPLOYER_PRIVATE_KEY` ve
+`ACCOUNT_OWNER_PRIVATE_KEY` dolu olmalı (`npm run wallet:new` ile owner anahtarı
+üretebilirsiniz — o cüzdana ETH göndermeyin).
+
+```bash
+npm run preflight          # 1. Harcamasız kontrol: RPC, bakiye, EntryPoint, owner boş mu
 ```
 
-## Step 3 Make deposit to Paymester
+```bash
+npm run deploy:sepolia     # 2. Kontratları deploy et -> deployments/sepolia.json
 ```
-npm run fund:sepolia
-```
-Fund paymaster (if needed)
 
-## Step 4 Create new wallet
+```bash
+npm run verify:sepolia     # 3. Kaynak kodu doğrula (Etherscan / Sourcify)
 ```
+
+```bash
+npm run fund:sepolia       # 4. Sponsor depozitosunu EntryPoint'e yatır
+```
+
+```bash
+npm run demo:sepolia       # 5. Uçtan uca sponsorlu transfer + öncesi/sonrası tablosu
+```
+
+## Yeni bir müşteri cüzdanıyla senaryo
+
+```bash
 npm run customer:new:sepolia
 ```
 
-## Step 5 Make Token Transfer (100 TUSD)
-```
-TARGET_ADDRESS='0x630467Ba29A43cC52CF2563E133D2E4DBe6a355E' AMOUNT_TOKENS=100 npm run customer:mint:sepolia
+```bash
+TARGET_ADDRESS=<akıllı_hesap_adresi> AMOUNT_TOKENS=100 npm run customer:mint:sepolia
 ```
 
-## Step 6
+```bash
+OWNER_PRIVATE_KEY=<owner_key> RECIPIENT_ADDRESS=<alıcı_adres> npm run customer:sweep:sepolia
 ```
-OWNER_PRIVATE_KEY=<private_key> RECIPIENT_ADDRESS=<receiver> npm run customer:sweep:sepolia
+
+## Durum kontrolü
+
+```bash
+npx hardhat run scripts/checkState.ts --network sepolia
 ```

@@ -47,6 +47,11 @@ const config: HardhatUserConfig = {
   etherscan: {
     apiKey: ETHERSCAN_API_KEY,
   },
+  // Etherscan API anahtarı olmayanlar için anahtarsız alternatif doğrulama.
+  // scripts/verify.ts, anahtar yoksa otomatik olarak buraya düşer.
+  sourcify: {
+    enabled: true,
+  },
   typechain: {
     outDir: "typechain-types",
     target: "ethers-v6",

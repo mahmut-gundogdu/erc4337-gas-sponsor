@@ -84,7 +84,25 @@ export async function buildTransferUserOp(params: BuildTransferOpParams): Promis
   const maxFeePerGas = feeData.maxFeePerGas ?? ethers.parseUnits("10", "gwei");
   const maxPriorityFeePerGas = feeData.maxPriorityFeePerGas ?? ethers.parseUnits("1", "gwei");
 
-  const limits = isDeployed ? GAS_LIMITS.deployed : GAS_LIMITS.notDeployed;
+  const limits = { ...(isDeployed ? GAS_LIMITS.deployed : GAS_LIMITS.notDeployed) };
+
+  // Hesap zincirdeyse asıl çağrının maliyetini ÖLÇÜP limiti daraltıyoruz
+  // (bonus: gas optimization). EntryPoint, işlem öncesinde limitler kadar
+  // tutarı sponsorun depozitosundan bloke ettiği için şişik bir limit,
+  // sponsorun aynı anda üstlenebileceği işlem sayısını gereksiz yere düşürür.
+  // Tahmin başarısız olursa sabit değer kalır — akış hiçbir koşulda durmaz.
+  if (isDeployed) {
+    try {
+      const measured = await provider.estimateGas({
+        from: entryPointAddress, // execute() yalnızca EntryPoint'ten çağrılabilir
+        to: accountAddress,
+        data: callData,
+      });
+      limits.callGasLimit = (measured * 125n) / 100n; // %25 güvenlik payı
+    } catch {
+      // Ölçüm yapılamadı; varsayılan limit kullanılır.
+    }
+  }
 
   return {
     sender: accountAddress,

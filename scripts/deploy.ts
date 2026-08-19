@@ -73,6 +73,7 @@ async function main() {
     entryPoint: entryPointAddress,
     testToken: await token.getAddress(),
     accountFactory: await factory.getAddress(),
+    accountImplementation: await factory.accountImplementation(),
     simpleAccountA: await accountA.getAddress(),
     paymaster: await paymaster.getAddress(),
     accountOwnerA: ownerAAddress,
