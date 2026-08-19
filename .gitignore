@@ -1,0 +1,32 @@
+# Bağımlılıklar
+node_modules/
+frontend/node_modules/
+
+# Hardhat derleme çıktıları
+artifacts/
+cache/
+typechain-types/
+
+# Ortam değişkenleri — private key'ler burada, ASLA commit edilmemeli.
+# .env* deseni yedek/varyant dosyaları da kapsar (.env.backup, .env.local ...).
+# Tek istisna, içinde gerçek değer bulunmayan şablon dosyasıdır.
+.env*
+!.env.example
+
+# Deploy çıktıları (network bazlı, local olanlar geçici)
+deployments/localhost.json
+deployments/hardhat.json
+
+# İşletim sistemi
+.DS_Store
+
+# Loglar
+*.log
+npm-debug.log*
+
+# Frontend build
+frontend/dist/
+
+# Coding Assistant
+.claude
+
